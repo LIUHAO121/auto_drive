@@ -1,0 +1,459 @@
+<?xml version="1.0"?>
+<sdf version="1.6">
+  <model name="drive_vehicle">
+    <self_collide>false</self_collide>
+    <pose>0 0 0 0 0 0</pose>
+
+    <!-- ==================== Chassis ==================== -->
+    <link name="base_link">
+      <inertial>
+        <mass>80.0</mass>
+        <pose>0 0 0.15 0 0 0</pose>
+        <inertia>
+          <ixx>6.67</ixx><ixy>0</ixy><iyy>26.67</iyy>
+          <ixz>0</ixz><iyz>0</iyz><izz>23.33</izz>
+        </inertia>
+      </inertial>
+      <visual name="chassis_visual">
+        <pose>0 0 0.15 0 0 0</pose>
+        <geometry><box><size>2.0 1.0 0.3</size></box></geometry>
+        <material>
+          <ambient>0.2 0.4 0.8 1</ambient>
+          <diffuse>0.2 0.4 0.8 1</diffuse>
+        </material>
+      </visual>
+      <collision name="chassis_collision">
+        <pose>0 0 0.15 0 0 0</pose>
+        <geometry><box><size>2.0 1.0 0.3</size></box></geometry>
+      </collision>
+    </link>
+
+    <!-- ==================== Front Left Steering Knuckle ==================== -->
+    <link name="front_left_steering_link">
+      <pose>0.75 0.55 0 0 0 0</pose>
+      <inertial>
+        <mass>1.0</mass>
+        <inertia>
+          <ixx>0.001</ixx><ixy>0</ixy><iyy>0.001</iyy>
+          <ixz>0</ixz><iyz>0</iyz><izz>0.001</izz>
+        </inertia>
+      </inertial>
+    </link>
+
+    <!-- ==================== Front Left Wheel ==================== -->
+    <link name="front_left_wheel">
+      <pose>0.75 0.55 0 0 0 0</pose>
+      <inertial>
+        <mass>5.0</mass>
+        <inertia>
+          <ixx>0.0225</ixx><ixy>0</ixy><iyy>0.0225</iyy>
+          <ixz>0</ixz><iyz>0</iyz><izz>0.0281</izz>
+        </inertia>
+      </inertial>
+      <visual name="visual">
+        <pose>0 0 0 1.5707963 0 0</pose>
+        <geometry><cylinder><radius>0.15</radius><length>0.12</length></cylinder></geometry>
+        <material>
+          <ambient>0.1 0.1 0.1 1</ambient>
+          <diffuse>0.1 0.1 0.1 1</diffuse>
+        </material>
+      </visual>
+      <collision name="collision">
+        <pose>0 0 0 1.5707963 0 0</pose>
+        <geometry><cylinder><radius>0.15</radius><length>0.12</length></cylinder></geometry>
+        <surface>
+          <friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction>
+          <contact><ode><min_depth>0.003</min_depth><kp>1e7</kp><kd>100</kd></ode></contact>
+        </surface>
+      </collision>
+    </link>
+
+    <!-- ==================== Front Right Steering Knuckle ==================== -->
+    <link name="front_right_steering_link">
+      <pose>0.75 -0.55 0 0 0 0</pose>
+      <inertial>
+        <mass>1.0</mass>
+        <inertia>
+          <ixx>0.001</ixx><ixy>0</ixy><iyy>0.001</iyy>
+          <ixz>0</ixz><iyz>0</iyz><izz>0.001</izz>
+        </inertia>
+      </inertial>
+    </link>
+
+    <!-- ==================== Front Right Wheel ==================== -->
+    <link name="front_right_wheel">
+      <pose>0.75 -0.55 0 0 0 0</pose>
+      <inertial>
+        <mass>5.0</mass>
+        <inertia>
+          <ixx>0.0225</ixx><ixy>0</ixy><iyy>0.0225</iyy>
+          <ixz>0</ixz><iyz>0</iyz><izz>0.0281</izz>
+        </inertia>
+      </inertial>
+      <visual name="visual">
+        <pose>0 0 0 1.5707963 0 0</pose>
+        <geometry><cylinder><radius>0.15</radius><length>0.12</length></cylinder></geometry>
+        <material>
+          <ambient>0.1 0.1 0.1 1</ambient>
+          <diffuse>0.1 0.1 0.1 1</diffuse>
+        </material>
+      </visual>
+      <collision name="collision">
+        <pose>0 0 0 1.5707963 0 0</pose>
+        <geometry><cylinder><radius>0.15</radius><length>0.12</length></cylinder></geometry>
+        <surface>
+          <friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction>
+          <contact><ode><min_depth>0.003</min_depth><kp>1e7</kp><kd>100</kd></ode></contact>
+        </surface>
+      </collision>
+    </link>
+
+    <!-- ==================== Rear Left Wheel ==================== -->
+    <link name="rear_left_wheel">
+      <pose>-0.75 0.55 0 0 0 0</pose>
+      <inertial>
+        <mass>5.0</mass>
+        <inertia>
+          <ixx>0.0225</ixx><ixy>0</ixy><iyy>0.0225</iyy>
+          <ixz>0</ixz><iyz>0</iyz><izz>0.0281</izz>
+        </inertia>
+      </inertial>
+      <visual name="visual">
+        <pose>0 0 0 1.5707963 0 0</pose>
+        <geometry><cylinder><radius>0.15</radius><length>0.12</length></cylinder></geometry>
+        <material>
+          <ambient>0.1 0.1 0.1 1</ambient>
+          <diffuse>0.1 0.1 0.1 1</diffuse>
+        </material>
+      </visual>
+      <collision name="collision">
+        <pose>0 0 0 1.5707963 0 0</pose>
+        <geometry><cylinder><radius>0.15</radius><length>0.12</length></cylinder></geometry>
+        <surface>
+          <friction><ode><mu>1.2</mu><mu2>1.2</mu2></ode></friction>
+          <contact><ode><min_depth>0.003</min_depth><kp>1e7</kp><kd>100</kd></ode></contact>
+        </surface>
+      </collision>
+    </link>
+
+    <!-- ==================== Rear Right Wheel ==================== -->
+    <link name="rear_right_wheel">
+      <pose>-0.75 -0.55 0 0 0 0</pose>
+      <inertial>
+        <mass>5.0</mass>
+        <inertia>
+          <ixx>0.0225</ixx><ixy>0</ixy><iyy>0.0225</iyy>
+          <ixz>0</ixz><iyz>0</iyz><izz>0.0281</izz>
+        </inertia>
+      </inertial>
+      <visual name="visual">
+        <pose>0 0 0 1.5707963 0 0</pose>
+        <geometry><cylinder><radius>0.15</radius><length>0.12</length></cylinder></geometry>
+        <material>
+          <ambient>0.1 0.1 0.1 1</ambient>
+          <diffuse>0.1 0.1 0.1 1</diffuse>
+        </material>
+      </visual>
+      <collision name="collision">
+        <pose>0 0 0 1.5707963 0 0</pose>
+        <geometry><cylinder><radius>0.15</radius><length>0.12</length></cylinder></geometry>
+        <surface>
+          <friction><ode><mu>1.2</mu><mu2>1.2</mu2></ode></friction>
+          <contact><ode><min_depth>0.003</min_depth><kp>1e7</kp><kd>100</kd></ode></contact>
+        </surface>
+      </collision>
+    </link>
+
+    <!-- ==================== Steering Wheel (for plugin) ==================== -->
+    <link name="steering_wheel">
+      <pose>0.3 0.3 0.5 -1.3 0 0</pose>
+      <inertial>
+        <mass>0.5</mass>
+        <inertia>
+          <ixx>0.005</ixx><ixy>0</ixy><iyy>0.005</iyy>
+          <ixz>0</ixz><iyz>0</iyz><izz>0.005</izz>
+        </inertia>
+      </inertial>
+      <visual name="visual">
+        <geometry><cylinder><radius>0.12</radius><length>0.02</length></cylinder></geometry>
+        <material>
+          <ambient>0.2 0.2 0.2 1</ambient>
+          <diffuse>0.3 0.3 0.3 1</diffuse>
+        </material>
+      </visual>
+    </link>
+
+    <!-- ==================== Sensor Mount ==================== -->
+    <link name="velodyne_link">
+      <pose>0 0 0.55 0 0 0</pose>
+      <inertial>
+        <mass>1.0</mass>
+        <inertia>
+          <ixx>0.001</ixx><ixy>0</ixy><iyy>0.001</iyy>
+          <ixz>0</ixz><iyz>0</iyz><izz>0.001</izz>
+        </inertia>
+      </inertial>
+      <visual name="visual">
+        <geometry><cylinder><radius>0.05</radius><length>0.1</length></cylinder></geometry>
+        <material>
+          <ambient>0.8 0.2 0.2 1</ambient>
+          <diffuse>0.8 0.2 0.2 1</diffuse>
+        </material>
+      </visual>
+
+      <sensor name="velodyne" type="ray">
+        <always_on>true</always_on>
+        <update_rate>5</update_rate>
+        <visualize>false</visualize>
+        <ray>
+          <scan>
+            <horizontal>
+              <samples>360</samples>
+              <resolution>1</resolution>
+              <min_angle>-3.14159265</min_angle>
+              <max_angle>3.14159265</max_angle>
+            </horizontal>
+            <vertical>
+              <samples>16</samples>
+              <resolution>1</resolution>
+              <min_angle>-0.26179939</min_angle>
+              <max_angle>0.26179939</max_angle>
+            </vertical>
+          </scan>
+          <range>
+            <min>0.5</min>
+            <max>50.0</max>
+            <resolution>0.01</resolution>
+          </range>
+          <noise type="gaussian">
+            <mean>0.0</mean>
+            <stddev>0.02</stddev>
+          </noise>
+        </ray>
+        <plugin name="velodyne_ros" filename="libgazebo_ros_ray_sensor.so">
+          <ros>
+            <remapping>~/out:=/velodyne_points</remapping>
+          </ros>
+          <output_type>sensor_msgs/PointCloud2</output_type>
+          <frame_name>velodyne_link</frame_name>
+        </plugin>
+      </sensor>
+    </link>
+
+    <!-- IMU link -->
+    <link name="imu_link">
+      <pose>0 0 0.2 0 0 0</pose>
+      <inertial>
+        <mass>0.1</mass>
+        <inertia>
+          <ixx>0.0001</ixx><ixy>0</ixy><iyy>0.0001</iyy>
+          <ixz>0</ixz><iyz>0</iyz><izz>0.0001</izz>
+        </inertia>
+      </inertial>
+      <sensor name="imu_sensor" type="imu">
+        <always_on>true</always_on>
+        <update_rate>50</update_rate>
+        <imu>
+          <angular_velocity>
+            <x><noise type="gaussian"><mean>0</mean><stddev>0.001</stddev></noise></x>
+            <y><noise type="gaussian"><mean>0</mean><stddev>0.001</stddev></noise></y>
+            <z><noise type="gaussian"><mean>0</mean><stddev>0.001</stddev></noise></z>
+          </angular_velocity>
+          <linear_acceleration>
+            <x><noise type="gaussian"><mean>0</mean><stddev>0.01</stddev></noise></x>
+            <y><noise type="gaussian"><mean>0</mean><stddev>0.01</stddev></noise></y>
+            <z><noise type="gaussian"><mean>0</mean><stddev>0.01</stddev></noise></z>
+          </linear_acceleration>
+        </imu>
+        <plugin name="imu_ros" filename="libgazebo_ros_imu_sensor.so">
+          <ros>
+            <remapping>~/out:=/imu/data</remapping>
+          </ros>
+          <initial_orientation_as_reference>false</initial_orientation_as_reference>
+          <frame_name>imu_link</frame_name>
+        </plugin>
+      </sensor>
+    </link>
+
+    <!-- GPS link -->
+    <link name="gps_link">
+      <pose>0 0 0.45 0 0 0</pose>
+      <inertial>
+        <mass>0.1</mass>
+        <inertia>
+          <ixx>0.0001</ixx><ixy>0</ixy><iyy>0.0001</iyy>
+          <ixz>0</ixz><iyz>0</iyz><izz>0.0001</izz>
+        </inertia>
+      </inertial>
+      <sensor name="gps_sensor" type="gps">
+        <always_on>true</always_on>
+        <update_rate>5</update_rate>
+        <gps>
+          <position_sensing>
+            <horizontal>
+              <noise type="gaussian"><mean>0</mean><stddev>0.3</stddev></noise>
+            </horizontal>
+            <vertical>
+              <noise type="gaussian"><mean>0</mean><stddev>0.5</stddev></noise>
+            </vertical>
+          </position_sensing>
+        </gps>
+        <plugin name="gps_ros" filename="libgazebo_ros_gps_sensor.so">
+          <ros>
+            <remapping>~/out:=/gps/fix</remapping>
+          </ros>
+          <frame_name>gps_link</frame_name>
+        </plugin>
+      </sensor>
+    </link>
+
+    <!-- ==================== Joints ==================== -->
+
+    <!-- Front left: steering joint (revolute around z) -->
+    <joint name="front_left_steer_joint" type="revolute">
+      <parent>base_link</parent>
+      <child>front_left_steering_link</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit><lower>-1.2</lower><upper>1.2</upper></limit>
+        <dynamics><damping>5.0</damping><friction>0.0</friction></dynamics>
+      </axis>
+    </joint>
+
+    <!-- Front left: wheel spin joint (revolute around y = axle direction) -->
+    <joint name="front_left_wheel_joint" type="revolute">
+      <parent>front_left_steering_link</parent>
+      <child>front_left_wheel</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <limit><effort>100</effort><velocity>50</velocity></limit>
+        <dynamics><damping>0.1</damping><friction>0.0</friction></dynamics>
+      </axis>
+    </joint>
+
+    <!-- Front right: steering joint -->
+    <joint name="front_right_steer_joint" type="revolute">
+      <parent>base_link</parent>
+      <child>front_right_steering_link</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit><lower>-1.2</lower><upper>1.2</upper></limit>
+        <dynamics><damping>5.0</damping><friction>0.0</friction></dynamics>
+      </axis>
+    </joint>
+
+    <!-- Front right: wheel spin joint -->
+    <joint name="front_right_wheel_joint" type="revolute">
+      <parent>front_right_steering_link</parent>
+      <child>front_right_wheel</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <limit><effort>100</effort><velocity>50</velocity></limit>
+        <dynamics><damping>0.1</damping><friction>0.0</friction></dynamics>
+      </axis>
+    </joint>
+
+    <!-- Rear left wheel joint -->
+    <joint name="rear_left_wheel_joint" type="revolute">
+      <parent>base_link</parent>
+      <child>rear_left_wheel</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <limit><effort>100</effort><velocity>50</velocity></limit>
+        <dynamics><damping>0.1</damping><friction>0.0</friction></dynamics>
+      </axis>
+    </joint>
+
+    <!-- Rear right wheel joint -->
+    <joint name="rear_right_wheel_joint" type="revolute">
+      <parent>base_link</parent>
+      <child>rear_right_wheel</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <limit><effort>100</effort><velocity>50</velocity></limit>
+        <dynamics><damping>0.1</damping><friction>0.0</friction></dynamics>
+      </axis>
+    </joint>
+
+    <!-- Steering wheel joint -->
+    <joint name="steering_joint" type="revolute">
+      <parent>base_link</parent>
+      <child>steering_wheel</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit><lower>-3.14</lower><upper>3.14</upper></limit>
+        <dynamics><damping>1.0</damping></dynamics>
+      </axis>
+    </joint>
+
+    <!-- Sensor fixed joints -->
+    <joint name="velodyne_joint" type="fixed">
+      <parent>base_link</parent>
+      <child>velodyne_link</child>
+    </joint>
+
+    <joint name="imu_joint" type="fixed">
+      <parent>base_link</parent>
+      <child>imu_link</child>
+    </joint>
+
+    <joint name="gps_joint" type="fixed">
+      <parent>base_link</parent>
+      <child>gps_link</child>
+    </joint>
+
+    <!-- ==================== Ackermann Drive Plugin ==================== -->
+    <plugin name="ackermann_drive" filename="libgazebo_ros_ackermann_drive.so">
+      <ros>
+        <remapping>cmd_vel:=/cmd_vel</remapping>
+        <remapping>odom:=/odom</remapping>
+        <remapping>distance:=/distance</remapping>
+      </ros>
+
+      <update_rate>50.0</update_rate>
+
+      <front_left_joint>front_left_wheel_joint</front_left_joint>
+      <front_right_joint>front_right_wheel_joint</front_right_joint>
+      <rear_left_joint>rear_left_wheel_joint</rear_left_joint>
+      <rear_right_joint>rear_right_wheel_joint</rear_right_joint>
+      <left_steering_joint>front_left_steer_joint</left_steering_joint>
+      <right_steering_joint>front_right_steer_joint</right_steering_joint>
+      <steering_wheel_joint>steering_joint</steering_wheel_joint>
+
+      <max_steer>1.2</max_steer>
+      <max_steering_angle>3.14</max_steering_angle>
+      <max_speed>24</max_speed>
+
+      <left_steering_pid_gain>400 0 20</left_steering_pid_gain>
+      <left_steering_i_range>0 0</left_steering_i_range>
+      <right_steering_pid_gain>400 0 20</right_steering_pid_gain>
+      <right_steering_i_range>0 0</right_steering_i_range>
+      <linear_velocity_pid_gain>400 1.0 20</linear_velocity_pid_gain>
+      <linear_velocity_i_range>0 0</linear_velocity_i_range>
+
+      <publish_odom>true</publish_odom>
+      <publish_odom_tf>true</publish_odom_tf>
+      <publish_wheel_tf>false</publish_wheel_tf>
+      <publish_distance>true</publish_distance>
+
+      <odometry_frame>odom</odometry_frame>
+      <robot_base_frame>base_link</robot_base_frame>
+    </plugin>
+
+    <!-- Joint State Publisher -->
+    <plugin name="joint_state_publisher" filename="libgazebo_ros_joint_state_publisher.so">
+      <ros>
+        <remapping>~/out:=/joint_states</remapping>
+      </ros>
+      <update_rate>50</update_rate>
+      <joint_name>front_left_steer_joint</joint_name>
+      <joint_name>front_right_steer_joint</joint_name>
+      <joint_name>front_left_wheel_joint</joint_name>
+      <joint_name>front_right_wheel_joint</joint_name>
+      <joint_name>rear_left_wheel_joint</joint_name>
+      <joint_name>rear_right_wheel_joint</joint_name>
+      <joint_name>steering_joint</joint_name>
+    </plugin>
+
+  </model>
+</sdf>

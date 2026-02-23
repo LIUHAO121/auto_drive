@@ -1,0 +1,2 @@
+geometry_msgs/PoseStamped pose
+float64 target_speed

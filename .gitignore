@@ -1,0 +1,13 @@
+# Build artifacts
+build/
+install/
+log/
+
+# Ignore everything except src, README, and .vscode
+*
+!.gitignore
+!README.md
+!src/
+!src/**
+!.vscode/
+!.vscode/**
